@@ -105,7 +105,13 @@ Methods starting with the word **get** return some information extracted from th
 .. function:: PyntCloud.from_file
     :noindex:
 
+.. function:: PyntCloud.from_instance
+    :noindex:
+
 .. function:: PyntCloud.to_file
+    :noindex:
+
+.. function:: PyntCloud.to_instance
     :noindex:
 
 *OTHER* METHODS

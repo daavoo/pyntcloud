@@ -22,6 +22,11 @@ generic array formats (more formats will be added in the near future):
 -   `.pcd <http://pointclouds.org/documentation/tutorials/pcd_file_format.php#pcd-file-format>`__
 -   `.ply <https://en.wikipedia.org/wiki/PLY_(file_format)>`__
 
+PyntCloud also supports converting to and from in-memory instances from other 3D libraries:
+
+-   `Open3D <http://www.open3d.org/>`__ (``"open3d"``)
+-   `PyVista <https://docs.pyvista.org/>`__ (``"pyvista"``)
+
 Reading
 =======
 
@@ -33,6 +38,17 @@ Reading
     from pyntcloud import PyntCloud
     my_point_cloud = PyntCloud.from_file("some_file.ply")
 
+.. automethod:: PyntCloud.from_instance
+    :noindex:
+
+.. code-block:: python
+
+    from pyntcloud import PyntCloud
+    import pyvista as pv
+
+    mesh = pv.Sphere()
+    my_point_cloud = PyntCloud.from_instance("pyvista", mesh)
+
 Writing
 =======
 
@@ -42,6 +58,14 @@ Writing
 
     # my_point_cloud is a PyntCloud instance
     my_point_cloud.to_file("out_file.obj", internal=["points", "mesh"])
+
+.. automethod:: PyntCloud.to_instance
+    :noindex:
+
+.. code-block:: python
+
+    # my_point_cloud is a PyntCloud instance
+    o3d_cloud = my_point_cloud.to_instance("open3d")
 
 Alternative ways for creating PyntClouds
 ========================================
