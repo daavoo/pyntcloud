@@ -26,7 +26,7 @@ Filters are used by the method:
 Take a look at the source code in order to get a general overview of how scalar fields are being used. All scalar fields are classes and all have the same
 methods.
 
-The sections below will guide you trough the scalar fields module explaining how you can create your own scalar fields or where you need
+The sections below will guide you through the scalar fields module explaining how you can create your own scalar fields or where you need
 to look in order to modify existing ones.
 
 Base Class
