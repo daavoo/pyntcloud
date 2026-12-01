@@ -16,7 +16,7 @@ A Scalar Field must have the same type and meaning for every point, the value is
 
 In the point cloud literature, Scalar Fields are restricted to be numeric (that’s where the Scalar comes from), but here we extend the Scalar Field term to defined any column of the Points DataFrame.
 
-Scalar Fields are accessible trough:
+Scalar Fields are accessible through:
 
 .. function:: PyntCloud.add_scalar_field
     :noindex:
@@ -88,8 +88,8 @@ Required args:
 .. autoclass:: Linearity
 
 
-"ommnivariance"
----------------
+"omnivariance"
+--------------
 
 .. autoclass:: Omnivariance
 
@@ -101,7 +101,7 @@ Required args:
 "sphericity"
 ------------
 
-.. autoclass:: Planarity
+.. autoclass:: Sphericity
 
 Require K Neighbors
 ===================
@@ -112,7 +112,7 @@ Required args:
 
 .. code-block:: python
 
-    k_neighbros = pointcloud.get_k_neighbors(k=10, ...)
+    k_neighbors = pointcloud.get_k_neighbors(k=10, ...)
 
 "normals"
 ---------

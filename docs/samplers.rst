@@ -18,7 +18,7 @@ All samplers take a point cloud as input and return a pandas DataFrame.
 
 This pandas DataFrame can be used to generate a new PyntCloud.
 
-All samplers are accessible trough:
+All samplers are accessible through:
 
 .. function:: PyntCloud.get_sample
 

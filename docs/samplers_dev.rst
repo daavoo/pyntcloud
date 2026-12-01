@@ -25,7 +25,7 @@ Filters are used by the method:
 Take a look at the source code in order to get a general overview of how samplers are being used. All samplers are classes and all have the same
 methods.
 
-The sections below will guide you trough the samplers module explaining how you can create your own samplers or where you need
+The sections below will guide you through the samplers module explaining how you can create your own samplers or where you need
 to look in order to modify existing ones.
 
 Base Class
