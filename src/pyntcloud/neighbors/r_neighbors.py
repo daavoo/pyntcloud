@@ -18,4 +18,7 @@ def r_neighbors(kdtree, r):
         Where N = kdtree.data.shape[0]
         len(X) varies for each point
     """
-    return np.array(kdtree.query_ball_tree(kdtree, r))
+    neighbors = kdtree.query_ball_tree(kdtree, r)
+    out = np.empty(len(neighbors), dtype=object)
+    out[:] = neighbors
+    return out
