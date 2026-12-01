@@ -60,16 +60,26 @@ def build_dtype(metadata):
     """
     fieldnames = []
     typenames = []
+    field_counts = {}
+    seen = set()
     for f, c, t, s in zip(
         metadata["fields"], metadata["count"], metadata["type"], metadata["size"]
     ):
         np_type = pcd_type_to_numpy_type[(t, s)]
-        if c == 1:
-            fieldnames.append(f)
-            typenames.append(np_type)
+        if c == 1 and f not in seen:
+            names = [f]
         else:
-            fieldnames.extend(["%s_%04d" % (f, i) for i in range(c)])
-            typenames.extend([np_type] * c)
+            idx = field_counts.get(f, 0)
+            names = []
+            for _ in range(c):
+                while f"{f}_{idx:04d}" in seen:
+                    idx += 1
+                names.append(f"{f}_{idx:04d}")
+                idx += 1
+            field_counts[f] = idx
+        seen.update(names)
+        fieldnames.extend(names)
+        typenames.extend([np_type] * c)
 
     dtype = np.dtype(list(zip(fieldnames, typenames)))
     return dtype
