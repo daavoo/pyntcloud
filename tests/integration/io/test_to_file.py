@@ -68,3 +68,12 @@ def test_write_ply_with_bool(plane_pyntcloud, tmp_path):
     assert new_pyntcloud.points.equals(plane_pyntcloud.points), (
         "Re-read pyntcloud is not identical to before writing"
     )
+
+
+def test_write_pts(tmp_path, diamond):
+    path = tmp_path / "diamond.pts"
+    diamond.to_file(str(path))
+    count, *rows = path.read_text().splitlines()
+    assert int(count) == len(rows) == len(diamond.points)
+    for row, expected in zip(rows, diamond.points[["x", "y", "z"]].values):
+        assert list(map(float, row.split())) == pytest.approx(expected)

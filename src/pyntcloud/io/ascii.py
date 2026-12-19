@@ -40,3 +40,13 @@ def write_ascii(filename, points, **kwargs):
     points[["x", "y", "z"]].to_csv(filename, **kwargs)
 
     return True
+
+
+def write_pts(filename, points, **kwargs):
+    """Write a point count followed by space-separated XYZ coordinates."""
+    kwargs.setdefault("sep", " ")
+    kwargs.setdefault("header", False)
+    kwargs.setdefault("index", False)
+    with open(filename, "w", newline="") as stream:
+        stream.write(f"{len(points)}\n")
+        return write_ascii(stream, points, **kwargs)
