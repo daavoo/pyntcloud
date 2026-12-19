@@ -1,6 +1,6 @@
 from pyntcloud.io.open3d import from_open3d, to_open3d
 from pyntcloud.io.pyvista import from_pyvista, to_pyvista
-from .ascii import read_ascii, write_ascii
+from .ascii import read_ascii, write_ascii, write_pts
 from .bin import read_bin, write_bin
 from .las import read_las
 from .npz import read_npz, write_npz
@@ -33,7 +33,7 @@ TO_FILE = {
     "NPZ": write_npz,
     "OBJ": write_obj,
     "PLY": write_ply,
-    "PTS": write_ascii,
+    "PTS": write_pts,
     "TXT": write_ascii,
     "XYZ": write_ascii,
 }
