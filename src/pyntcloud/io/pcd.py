@@ -100,14 +100,18 @@ def read_pcd(filename):
                 break
 
         if metadata["data"] == "ascii":
-            pc_data = np.loadtxt(f, dtype=dtype, delimiter=" ")
+            pc_data = np.loadtxt(f, dtype=dtype, ndmin=1)
 
         elif metadata["data"] == "binary":
             rowstep = metadata["points"] * dtype.itemsize
             # for some reason pcl adds empty space at the end of files
             buf = f.read(rowstep)
 
-            pc_data = np.fromstring(buf, dtype=dtype)
+            if len(buf) != rowstep:
+                raise ValueError(
+                    f"Truncated binary PCD: expected {rowstep} bytes, got {len(buf)}"
+                )
+            pc_data = np.frombuffer(buf, dtype=dtype)
 
         elif metadata["data"] == "binary_compressed":
             raise NotImplementedError("lzf compression not supported.")
@@ -117,12 +121,14 @@ def read_pcd(filename):
     # check if dataframe contains color info
     col = "rgb"
     if col in df.columns:
-        # get the 'rgb' column from dataframe
-        packed_rgb = df.rgb.values
-        # 'rgb' values are stored as float
-        # treat them as int
-        packed_rgb = packed_rgb.astype(np.float32).tostring()
-        packed_rgb = np.frombuffer(packed_rgb, dtype=np.int32)
+        # PCL can store the packed color in a float32 field. Reinterpret
+        # those bits directly, including any NaN payload. Integer fields
+        # already carry the packed value and must not pass through float.
+        rgb = pc_data[col]
+        if rgb.dtype.kind == "f":
+            packed_rgb = rgb.astype(np.float32, copy=False).view(np.uint32)
+        else:
+            packed_rgb = rgb.astype(np.uint32, copy=False)
         # unpack 'rgb' into 'red', 'green' and 'blue' channel
         df["red"] = np.asarray((packed_rgb >> 16) & 255, dtype=np.uint8)
         df["green"] = np.asarray((packed_rgb >> 8) & 255, dtype=np.uint8)
