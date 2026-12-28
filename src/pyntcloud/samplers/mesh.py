@@ -73,7 +73,11 @@ class RandomMeshSampler(MeshSampler):
 
         # (n, 1) the 1 is for broadcasting
         u = np.random.uniform(low=0.0, high=1.0, size=(self.n, 1))
-        v = np.random.uniform(low=0.0, high=1 - u, size=(self.n, 1))
+        v = np.random.uniform(low=0.0, high=1.0, size=(self.n, 1))
+        # reflect points outside the triangle back inside to keep them uniform
+        outside = u + v > 1
+        u = np.where(outside, 1 - u, u)
+        v = np.where(outside, 1 - v, v)
 
         result = pd.DataFrame()
 
